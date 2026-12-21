@@ -1,36 +1,173 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TokenWise – LLM Cost Optimization Platform
+
+TokenWise is a web-based LLM workload analysis platform designed to help developers and teams understand AI model usage costs and identify potential optimization opportunities.
+
+It compares model pricing and estimates savings through model selection, prompt caching, batch processing and an optional committed-capacity discount scenario.
+
+## Features
+
+- **Workload Management:** Add and analyze multiple LLM workloads.
+- **Smart Workload Input:** Convert plain-English workload descriptions into structured workload data using a rule-based parser.
+- **Multi-Provider Pricing:** Supports OpenAI, Anthropic, Gemini, Mistral, DeepSeek and Together AI.
+- **Cost Analysis:** Calculate estimated monthly and annual LLM spending.
+- **Model Optimization:** Identify lower-cost models that meet the selected quality tier within the same provider.
+- **Prompt Caching:** Estimate savings on repeated input tokens.
+- **Batch Processing:** Estimate discounts for eligible batch workloads.
+- **Meterline Scenario:** Model a conditional 20% committed-capacity discount.
+- **Visual Reports:** View cost comparisons, savings breakdowns and optimization recommendations.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js 16 | React application framework |
+| React 19 | User interface |
+| TypeScript | Type-safe application logic |
+| Tailwind CSS 4 | Styling |
+| Recharts | Data visualization |
+| Lucide React | Icons |
+| Vitest | Automated testing |
+| Zod | Schema validation dependency |
+
+## Supported Providers
+
+- OpenAI
+- Anthropic
+- Google Gemini
+- Mistral
+- DeepSeek
+- Together AI
+
+The application uses a local pricing configuration. Pricing values and model quality tiers are prototype assumptions and should be verified against official provider documentation before making purchasing decisions.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+Navigate to the project directory:
+
+```bash
+cd tokenwise
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Create production build |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
+| `npm run test` | Run automated tests using Vitest |
 
-## Learn More
+## Testing
 
-To learn more about Next.js, take a look at the following resources:
+TokenWise includes automated cost-engine tests.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Current verified results:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- 1 test file passed.
+- 8 automated tests passed.
+- Cost calculation and model recommendation tested.
+- Caching and batch discount calculations tested.
+- Sequential discount calculations tested.
+- Invalid percentage and quality inputs tested.
+- ESLint completed successfully.
+- Production build completed successfully.
 
-## Deploy on Vercel
+Run the tests:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run test
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [TESTS.md](./TESTS.md) for testing scenarios and limitations.
+
+## Project Structure
+
+```text
+tokenwise/
+├── app/
+│   ├── analyser/
+│   │   └── page.tsx
+│   ├── results/
+│   │   └── page.tsx
+│   ├── layout.tsx
+│   └── page.tsx
+├── lib/
+│   ├── cost-engine.ts
+│   ├── cost-engine.test.ts
+│   └── workload-parser.ts
+├── public/
+├── .github/
+│   └── workflows/
+├── README.md
+├── ARCHITECTURE.md
+├── BUILD_LOG.md
+├── MODEL_TIERS.md
+├── PRICING_SOURCES.md
+├── PROMPTS.md
+├── TESTS.md
+├── RETRO.md
+├── GTM.md
+├── UNIT_ECONOMICS.md
+├── CUSTOMER_CONVERSATIONS.md
+├── LANDING_COPY.md
+└── METRICS.md
+```
+
+## Important Limitations
+
+- Workload parsing currently uses rule-based pattern matching, not an external LLM API.
+- Pricing data is locally configured and requires regular verification.
+- Model quality tiers are simplified assumptions, not benchmark results.
+- Meterline savings are a conditional scenario, not a guaranteed discount.
+- The current prototype does not implement a production backend or live provider billing integration.
+- Automated tests currently focus on the deterministic cost engine.
+
+## Documentation
+
+Additional project documentation:
+
+- [Architecture](./ARCHITECTURE.md)
+- [Build Log](./BUILD_LOG.md)
+- [Pricing Sources](./PRICING_SOURCES.md)
+- [Model Tiers](./MODEL_TIERS.md)
+- [Testing](./TESTS.md)
+- [Prompt Documentation](./PROMPTS.md)
+- [Retrospective](./RETRO.md)
+- [Go-to-Market Strategy](./GTM.md)
+- [Unit Economics](./UNIT_ECONOMICS.md)
+- [Customer Conversations](./CUSTOMER_CONVERSATIONS.md)
+- [Landing Page Copy](./LANDING_COPY.md)
+- [Metrics](./METRICS.md)
+
+## License
+
+This project was developed as a take-home assignment and prototype. Add an appropriate license before public redistribution.
