@@ -53,7 +53,7 @@ The application uses a local pricing configuration. Pricing values and model qua
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/shivainivalkar01/tokenwise.git
 ```
 
 Navigate to the project directory:
